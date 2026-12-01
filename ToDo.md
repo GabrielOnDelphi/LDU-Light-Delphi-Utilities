@@ -17,5 +17,4 @@ The review that produced this list is done. Kept as a record of what changed and
 
 ## Open
 
-- `dutWin64Pointer.pas:103` — the `Pointer()` typecast scan ignores only `NativeInt`/`NativeUInt`. Per the note in the code it should also accept `Pointer(UIntPtr)`.
-- ` Tool - TextReplace\dutTextReplace.pas` is not wired into any project.
+Open items moved to C:\Projects\Project Support\ToDo\todo.md: T10 (Pointer(UIntPtr)) and T16 (dutTextReplace.pas).
