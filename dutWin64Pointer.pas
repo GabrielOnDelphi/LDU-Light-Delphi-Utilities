@@ -24,6 +24,7 @@ TYPE
     procedure Execute(const FileName: string); override;
     class function Description: string; override;
     class function CanReplace: Boolean; override;
+    class function CanRelax: Boolean; override;
     class function AgentName: string; override;
   end;
 
@@ -77,7 +78,7 @@ var
 begin
   inherited Execute(FileName);
 
-  if NOT FRelaxed then
+  if NOT Relaxed then
     for iLine:= 0 to TextBody.Count-1 do
       begin
         sLine:= TextBody[iLine];
@@ -98,10 +99,11 @@ begin
         var iColumn:= PosInsensitive('Pointer(', sLine);
         if iColumn > 0 then
 
-          // But ignore valid typecasts
-          // ToDo: this should be Pointer(UIntPtr)
+          // But ignore valid typecasts: IntPtr and UIntPtr are aliases of NativeInt and NativeUInt (System.pas)
           if  (PosInsensitive('Pointer(NativeInt',  sLine) < 1)
           and (PosInsensitive('Pointer(NativeUInt', sLine) < 1)
+          and (PosInsensitive('Pointer(IntPtr',     sLine) < 1)
+          and (PosInsensitive('Pointer(UIntPtr',    sLine) < 1)
           then SearchResults.Last.AddNewPos(iLine, iColumn, sLine, 'Chance of invalid pointer typecast: Pointer(', 'Check if the cast is correct.');
       end;
 
@@ -110,6 +112,12 @@ end;
 
 
 class function TAgent_PointerTypecast.CanReplace: Boolean;
+begin
+  Result:= TRUE;
+end;
+
+
+class function TAgent_PointerTypecast.CanRelax: Boolean;
 begin
   Result:= TRUE;
 end;
@@ -154,7 +162,7 @@ var
 begin
   inherited Execute(FileName);
 
-  if FRelaxed then
+  if Relaxed then
     for iLine:= 0 to TextBody.Count-1 do
       begin
         sLine:= TextBody[iLine];
