@@ -218,6 +218,7 @@ var
 begin
   Reset;
   Agent.Clear;
+  Agent.Relaxed:= Agent.CanRelax AND chkRelaxed.Checked;
   if NOT DirectoryExistMsg(edtPath.Path) then EXIT;
 
   btnSave.Enabled:= TRUE;
