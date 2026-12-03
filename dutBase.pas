@@ -31,7 +31,6 @@ TYPE
     { There is no FFound field. SearchResults.Last.Found is the ONE signal that says "this file had a hit".
       A second flag drifted out of sync with it: DoSave read the flag while Finalize read SearchResults.Last.Found,
       and agents that reassigned the flag inside their scan loop left it holding the verdict of the LAST line only. }
-    FRelaxed: Boolean;             // Uses a relaxed search. More exhaustive but can give more false positives
     TextBody: TStringList;
    public
     Needle: string;                // Text to find. Some agents will not use this field.
@@ -41,6 +40,7 @@ TYPE
     Preamble: TWritePreamble;      //Todo: implement this (global GUI)
     CaseSensitive: Boolean;        // Can we convert the Needle/Haystack to lowercase?
     Replace: Boolean;              // The found text should be replaced
+    Relaxed: Boolean;              // Uses a relaxed search. More exhaustive but can give more false positives. Only for agents with CanRelax
 
     // Results
     FoundFiles: Integer;
