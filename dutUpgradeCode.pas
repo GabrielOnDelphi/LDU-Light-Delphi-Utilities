@@ -92,6 +92,7 @@ var
 
 begin
   Front := '';
+  Counter:= 0;
   inherited Execute(FileName);
 
   sWarnings:= SearchResults.Last.FileName+ CRLF+ 'Warnings' + CRLF+ CRLF;
@@ -117,10 +118,11 @@ begin
           begin
             Inc(Counter);
 
-            { Add identation }
+            { Add identation. Measured on the line as it is in the file: sCurrLine was trimmed for the search. }
+            sCurrLine:= TrimRight(TextBody[iLine]);
             VAR First:= FirstNonSpace(sCurrLine);
             if First > -1
-            then Front:= System.StringOfChar(' ', First-1+2); // We put a nice number of spaces (same as Except)
+            then Front:= System.StringOfChar(' ', First-1+2); // Two spaces deeper than Except
 
             // Case 4. The code uses try/except to calculate a result of an opperation but it uses a boolean variable (B) instead of "Result"
             if RelaxedSearch(sPrev, 'Result:= False;')
