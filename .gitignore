@@ -32,6 +32,10 @@ taifun
 *.res
 IDE Expert/Expert_OpenFileFromClipboard.lnk
 
+# Build output of the DUnitX test project
+/UnitTesting/Win32/
+/UnitTesting/__history
+
 # Temporary files of Claude Code sessions
 Temp/
 desktop.ini
