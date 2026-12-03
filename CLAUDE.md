@@ -37,6 +37,11 @@ Also check for FastMM leak report files. If a leak file is found, rename it afte
 
 FastMM4 enabled in DPR (first uses clause). `FastMM_FullDebugMode.dll` shipped in project root.
 
+**Unit tests**: `UnitTesting\Tests_LDU.dproj` (DUnitX, console), test unit `UnitTesting\Test.dutAgents.pas`.
+The EXE goes to `UnitTesting\Win32\Debug\Tests_LDU.exe`.
+Run one fixture from Bash: `Tests_LDU.exe --exit:Continue --run:Test.dutAgents.TTestAgentTryExcept < /dev/null`.
+An agent under test needs `AppDataCore`, which `Tests_LDU.dpr` creates as `LDU_Tests`.
+
 ## Architecture Overview
 
 ### Application Flow
