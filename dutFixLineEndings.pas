@@ -135,7 +135,8 @@ end;
 
 procedure TAgent_FixLineEndings.DockSettingsForm(HostPanel: TPanel);
 begin
-  FormSettings.Container.Parent:= HostPanel;
+  { Not Parent:= HostPanel. The host TLightForm gives Container back to FormSettings before the host is destroyed }
+  (GetParentForm(HostPanel, FALSE) as TLightForm).BorrowControl(FormSettings.Container, HostPanel);
 end;
 
 

@@ -32,7 +32,6 @@ uses
 begin
   AppData:= TAppData.Create('LUD - Light Delphi Utilities');
   AppData.ProductWelcome:= 'https://GabrielMoraru.com';
-  Application.MainFormOnTaskbar:= TRUE;
   AppData.CreateMainForm(TfrmMain, frmMain, asFull);
 
   { Optional: Via Autopilot, Claude can run/debug/test this program for you.

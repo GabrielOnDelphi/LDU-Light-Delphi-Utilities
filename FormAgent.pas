@@ -405,7 +405,7 @@ begin
   //Container.Height:= 200;
   //splResults.Top:= pnlTop.Top+ pnlTop.Height {lblCurFile.Height};
 
-  frmEditor.Container.Parent:= Container;
+  BorrowControl(frmEditor.Container, Container);  { Not Parent:= Container. TLightForm gives Container back to frmEditor before this form is destroyed }
   frmEditor.Container.Align:= alClient;
   frmEditor.Container.Top:= 9999;
 
